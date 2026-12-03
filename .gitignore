@@ -1,0 +1,12 @@
+Debug/
+Release/
+.settings/
+.metadata/
+*.elf
+*.o
+*.d
+*.su
+*.cyclo
+*.map
+*.list
+*.launch
