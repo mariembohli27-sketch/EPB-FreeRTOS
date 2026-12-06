@@ -8,7 +8,8 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-#include "cmsis_os2.h"
+#include "cmsis_os.h"
+
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -86,29 +87,29 @@ const osThreadAttr_t defaultTask_attributes = {
 osThreadId_t InputTaskHandle;
 const osThreadAttr_t InputTask_attributes = {
   .name = "InputTask",
-  .stack_size = 256 * 4,
-  .priority = (osPriority_t) osPriorityAboveNormal,   /* P3 */
+  .stack_size = 265 * 4,
+  .priority = (osPriority_t) osPriorityAboveNormal,
 };
 /* Definitions for ControlTask */
 osThreadId_t ControlTaskHandle;
 const osThreadAttr_t ControlTask_attributes = {
   .name = "ControlTask",
   .stack_size = 512 * 4,
-  .priority = (osPriority_t) osPriorityNormal,        /* P2 */
+  .priority = (osPriority_t) osPriorityNormal,
 };
 /* Definitions for ActuatorTask */
 osThreadId_t ActuatorTaskHandle;
 const osThreadAttr_t ActuatorTask_attributes = {
   .name = "ActuatorTask",
   .stack_size = 256 * 4,
-  .priority = (osPriority_t) osPriorityNormal,        /* P2 */
+  .priority = (osPriority_t) osPriorityNormal,
 };
 /* Definitions for MonitorTask */
 osThreadId_t MonitorTaskHandle;
 const osThreadAttr_t MonitorTask_attributes = {
   .name = "MonitorTask",
-  .stack_size = 256 * 4,
-  .priority = (osPriority_t) osPriorityHigh,          /* P4 */
+  .stack_size = 265 * 4,
+  .priority = (osPriority_t) osPriorityHigh,
 };
 /* USER CODE BEGIN PV */
 osMessageQueueId_t cmdQueue;                  /* InputTask -> ControlTask */
@@ -180,6 +181,7 @@ int main(void)
   DWT->CYCCNT = 0;
   DWT->CTRL  |= DWT_CTRL_CYCCNTENA_Msk;
   /* USER CODE END 2 */
+
   /* Init scheduler */
   osKernelInitialize();
 
@@ -275,7 +277,7 @@ void SystemClock_Config(void)
   RCC_OscInitStruct.PLL.PLLM = 8;
   RCC_OscInitStruct.PLL.PLLN = 336;
   RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
-  RCC_OscInitStruct.PLL.PLLQ = 7;
+  RCC_OscInitStruct.PLL.PLLQ = 4;
   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
   {
     Error_Handler();
